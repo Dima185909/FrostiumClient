@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FrostiumClient</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="rail">
+      <div class="brand-logo">
+        <svg viewBox="0 0 32 32" fill="none">
+          <path d="M16 2L28 9V23L16 30L4 23V9L16 2Z" fill="url(#frostGrad)" />
+          <path d="M16 7V25M8.2 11.5L23.8 20.5M23.8 11.5L8.2 20.5" stroke="#08111D" stroke-width="2.2" stroke-linecap="round" />
+          <defs>
+            <linearGradient id="frostGrad" x1="4" y1="2" x2="28" y2="30" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#7DD3FC" />
+              <stop offset="1" stop-color="#0284C7" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <nav class="rail-nav">
+        <button class="rail-btn active" data-tab="home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+        </button>
+        <button class="rail-btn" data-tab="instances">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        </button>
+        <button class="rail-btn" data-tab="skins">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M5.5 21a6.5 6.5 0 0 1 13 0"/></svg>
+        </button>
+        <button class="rail-btn" data-tab="discover">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+        </button>
+        <button class="rail-btn" data-tab="worlds">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        </button>
+        <button class="rail-btn" data-tab="console">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+        </button>
+      </nav>
+
+      <div class="rail-bottom">
+        <button class="rail-btn" data-tab="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+        <span class="ver-tag">v1.0</span>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div class="brand-name" id="brandHomeBtn">Frostium<span>Client</span></div>
+        <div id="quickPlayBar" class="quick-play"></div>
+        <button class="ghost-btn" id="importInstanceBtn" data-i18n="imp_btn">📥 Импорт</button>
+        <input type="file" id="importFileInput" accept=".mrpack,.zip" class="hidden" />
+        <button class="chip-btn" id="openNewProfileBtn" data-i18n="new_inst">+ Сборка</button>
+        <button class="player-chip" id="openAccountsBtn">
+          <div class="avatar-dot" id="playerInitial">F</div>
+          <div class="player-meta">
+            <span id="activeAccountName">FrostPlayer</span>
+            <small id="activeAccountType">Офлайн</small>
+          </div>
+          <span class="caret">▾</span>
+        </button>
+      </header>
+
+      <main id="tab-home" class="tab-view active">
+        <div id="homeOverview" class="home-overview">
+        <section class="hero-banner hero-pulse-layout" id="heroBanner">
+          <div class="hero-stage-card" id="heroSkinStage">
+            <div class="hero-stage-pill">
+              <div class="hero-icon-box" id="heroIconBox"></div>
+              <span id="heroStageName">—</span>
+            </div>
+            <div class="hero-stage-skin-tools">
+              <button class="hero-skin-tool-btn" id="heroSkinModelBtn" type="button">Classic</button>
+              <button class="hero-skin-tool-btn" id="heroSkinRefreshBtn" type="button">↻</button>
+            </div>
+            <div class="skin-3d-rig hero-stage-rig" id="heroSkinRig"></div>
+            <div class="hero-stage-fade"></div>
+            <div id="heroInstPopover" class="hero-inst-popover hidden">
+              <div class="hero-inst-popover-head" data-i18n="quick_pick_inst">Быстрый выбор сборки</div>
+              <div id="heroInstPopoverList" class="hero-inst-popover-list"></div>
+            </div>
+            <div class="hero-stage-cta">
+              <button class="launch-btn hero-quick-play" id="launchBtn" type="button">
+                <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                <span id="launchBtnText" data-i18n="play">ИГРАТЬ</span>
+              </button>
+              <button class="hero-switch-btn" id="heroSwitchInstBtn" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 3l4 4-4 4"/><path d="M20 7H4"/><path d="M8 21l-4-4 4-4"/><path d="M4 17h16"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <div id="crashBanner" class="crash-banner hidden">
+          <div style="flex:1; min-width:0;">
+            <strong id="crashTitle" data-i18n="crash_title">Обнаружена ошибка запуска</strong>
+            <p id="crashDetails"></p>
+            <div id="crashMissingDeps" class="crash-culprits hidden" style="margin-top:6px;"></div>
+            <div id="crashCulprits" class="crash-culprits hidden"></div>
+          </div>
+          <div class="crash-actions">
+            <button class="ghost-btn" id="copyLast50BannerBtn" data-i18n="btn_copy_last50">📋 Скопировать 50 строк</button>
+            <button class="ghost-btn" id="openCrashDirBannerBtn" data-i18n="btn_open_crash_dir">📁 crash-reports/</button>
+            <button class="ghost-btn" id="showCrashModsBtn" onclick="window._lastCrashInstanceId && state.instances?.some((i) => i.id === window._lastCrashInstanceId) ? selectInstance(window._lastCrashInstanceId) : openInstanceView('mods')" data-i18n="show_in_mods">Показать в модах</button>
+            <button class="ghost-btn" onclick="switchTab('console')" data-i18n="open_log">Открыть лог</button>
+            <button class="inst-del" id="closeCrashBanner">✕</button>
+          </div>
+        </div>
+
+        <section id="quickPlaySection" class="quick-play-section">
+          <div class="qp-head">
+            <span class="qp-title" data-i18n="quick_play_title">⚔ Быстрая игра</span>
+            <button class="chip-mini" id="addQuickServerBtn" type="button" data-i18n="add_server">+ Добавить сервер</button>
+          </div>
+          <div id="quickServersList" class="quick-servers-list"></div>
+        </section>
+
+        </div>
+
+        <section id="instanceView" class="instance-view hidden">
+          <div class="iv-header glass">
+            <div class="iv-header-left">
+              <button class="iv-back-btn" id="ivBackBtn">←</button>
+              <div class="iv-icon-box" id="ivIconBox"></div>
+              <div class="iv-meta">
+                <div class="iv-title-row">
+                  <h2 id="ivTitle">—</h2>
+                  <button class="iv-edit-mini" id="ivEditNameBtn">✏️</button>
+                </div>
+                <div class="iv-badges">
+                  <span class="pill accent" id="ivLoaderPill">Fabric</span>
+                  <span class="pill" id="ivVersionPill">1.21.4</span>
+                  <span class="pill" id="ivRamPill">4096 МБ</span>
+                  <span class="pill" id="ivJavaPill">☕ Java...</span>
+                  <span class="pill hidden" id="ivGroupPill"></span>
+                </div>
+                <div class="iv-submeta">
+                  <span id="ivPlaytimeText">0 min</span>
+                  <span id="ivLastPlayedText"></span>
+                </div>
+              </div>
+            </div>
+            <div class="iv-header-right">
+              <button class="folder-btn" id="ivOpenFolderBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+              </button>
+              <button class="launch-btn iv-launch-btn" id="ivLaunchBtn">
+                <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                <span id="ivLaunchBtnText" data-i18n="play">ИГРАТЬ</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="iv-progress-wrap" id="ivProgressWrap">
+            <div class="progress-bar" id="ivProgressBar"></div>
+          </div>
+
+          <nav class="iv-tabs" id="ivTabs">
+            <button class="iv-tab active" data-iv-tab="mods"><span data-i18n="iv_mods">Моды</span> <span class="iv-tab-cnt" id="ivModsCnt">0</span></button>
+            <button class="iv-tab" data-iv-tab="resourcepacks"><span data-i18n="iv_rp">Ресурспаки</span> <span class="iv-tab-cnt" id="ivRpCnt">0</span></button>
+            <button class="iv-tab" data-iv-tab="shaderpacks"><span data-i18n="iv_sh">Шейдеры</span> <span class="iv-tab-cnt" id="ivShCnt">0</span></button>
+            <button class="iv-tab" data-iv-tab="worlds" data-i18n="iv_worlds">Миры</button>
+            <button class="iv-tab" data-iv-tab="screenshots" data-i18n="iv_shots">Скриншоты</button>
+            <button class="iv-tab" data-iv-tab="logs" data-i18n="iv_logs">Логи</button>
+            <button class="iv-tab" data-iv-tab="settings" data-i18n="iv_settings">Настройки</button>
+          </nav>
+
+          <div class="iv-panel active" id="iv-panel-mods">
+            <div class="iv-toolbar">
+              <input class="iv-search" id="ivModsSearch" type="text" placeholder="Поиск по модам..." data-i18n-ph="iv_search_mods" />
+              <span class="muted iv-enabled-stat" id="ivModsStat">Включено 0 из 0</span>
+              <button class="ghost-btn" id="ivModsCheckUpdBtn" data-i18n="iv_refresh_upd">🔄 Обновить</button>
+              <button class="primary-btn" id="ivAddModBtn" data-i18n="iv_add_workshop">+ Добавить из мастерской</button>
+            </div>
+            <div id="ivModsList" class="iv-list"></div>
+          </div>
+
+          <div class="iv-panel" id="iv-panel-resourcepacks">
+            <div class="iv-toolbar">
+              <input class="iv-search" id="ivRpSearch" type="text" placeholder="Поиск по ресурспакам..." data-i18n-ph="iv_search_rp" />
+              <span class="muted iv-enabled-stat" id="ivRpStat">Включено 0 из 0</span>
+              <button class="primary-btn" id="ivAddRpBtn" data-i18n="iv_add_workshop">+ Добавить из мастерской</button>
+            </div>
+            <div id="ivRpList" class="iv-list"></div>
+          </div>
+
+          <div class="iv-panel" id="iv-panel-shaderpacks">
+            <div class="iv-toolbar">
+              <input class="iv-search" id="ivShSearch" type="text" placeholder="Поиск по шейдерам..." data-i18n-ph="iv_search_sh" />
+              <span class="muted iv-enabled-stat" id="ivShStat">Включено 0 из 0</span>
+              <button class="primary-btn" id="ivAddShBtn" data-i18n="iv_add_workshop">+ Добавить из мастерской</button>
+            </div>
+            <div id="ivShList" class="iv-list"></div>
+          </div>
+
+          <div class="iv-panel" id="iv-panel-worlds">
+            <div class="iv-toolbar">
+              <span class="muted iv-enabled-stat" id="ivWorldsStat">Миров: 0</span>
+              <button class="ghost-btn" id="ivRefreshWorldsBtn" data-i18n="iv_refresh">Обновить</button>
+              <button class="primary-btn" id="ivOpenSavesBtn" data-i18n="iv_open_saves">📂 Открыть saves/</button>
+            </div>
+            <div id="ivWorldsList" class="iv-list"></div>
+          </div>
+
+          <div class="iv-panel" id="iv-panel-screenshots">
+            <div class="iv-toolbar">
+              <span class="muted iv-enabled-stat" id="ivShotsStat">Скриншотов: 0</span>
+              <button class="ghost-btn" id="ivRefreshShotsBtn" data-i18n="iv_refresh">Обновить</button>
+              <button class="primary-btn" id="ivOpenShotsBtn" data-i18n="iv_open_shots">🖼 Открыть screenshots/</button>
+            </div>
+            <div id="ivShotsGrid" class="screenshots-grid"></div>
+          </div>
+
+          <div class="iv-panel" id="iv-panel-logs">
+            <div class="iv-toolbar">
+              <span class="muted iv-enabled-stat" data-i18n="iv_logs_hint">Лог текущей / последней сессии</span>
+              <button class="ghost-btn" id="ivAnalyzeCrashBtn" data-i18n="btn_analyze">🩺 Найти причину сбоя</button>
+              <button class="ghost-btn" id="ivClearLogsBtn" data-i18n="btn_clear">Очистить</button>
+            </div>
+            <pre id="ivConsoleOutput" class="console-box">FrostiumClient v1.0 готов к работе...</pre>
+          </div>
+
+          <div class="iv-panel" id="iv-panel-settings">
+            <div class="iv-settings-card glass">
+              <h3 data-i18n="iv_settings_main">Основное</h3>
+              <p class="muted" style="font-size:12px;" data-i18n="iv_settings_sub">Название, группа, значок и заметки. Папка и id сборки не меняются.</p>
+              <div class="two-col-row">
+                <label style="flex:2;">
+                  <span data-i18n="iv_name_lbl">Название</span>
+                  <input id="ivSetName" type="text" maxlength="32" placeholder="Название сборки" data-i18n-ph="iv_name_ph" />
+                </label>
+                <label style="flex:1;">
+                  <span data-i18n="iv_group_lbl">Группа</span>
+                  <input id="ivSetGroup" type="text" placeholder="Без группы (напр. Выживание)" data-i18n-ph="iv_group_ph" />
+                </label>
+              </div>
+
+              <div class="field-block">
+                <span class="field-label" data-i18n="np_icon">Значок</span>
+                <div id="ivSetIconGrid" class="icon-picker-grid"></div>
+                <div class="preset-row" style="margin-top:8px;">
+                  <button class="chip-mini" type="button" id="ivUploadIconBtn" data-i18n="iv_custom_icon_btn">🖼 Свой значок...</button>
+                  <button class="chip-mini" type="button" id="ivClearIconBtn" data-i18n="iv_reset_icon_btn">Сбросить значок</button>
+                  <button class="chip-mini" type="button" id="ivUploadBannerBtn" data-i18n="iv_custom_banner_btn">🌄 Свой фон...</button>
+                  <button class="chip-mini" type="button" id="ivClearBannerBtn" data-i18n="iv_reset_banner_btn">Сбросить фон</button>
+                </div>
+              </div>
+
+              <label>
+                <span data-i18n="iv_notes_lbl">Заметки</span>
+                <textarea id="ivSetNotes" class="iv-textarea" rows="3" placeholder="IP сервера, список нужных модов, команды..." data-i18n-ph="iv_notes_ph"></textarea>
+              </label>
+
+              <div class="iv-readonly-box">
+                <span class="muted" style="font-size:11.5px;" data-i18n="iv_ver_loader_lbl">Версия и загрузчик</span>
+                <strong id="ivSetVersionInfo">Fabric · 1.21.4</strong>
+              </div>
+
+              <div class="field-block">
+                <div class="control-row" style="margin-bottom:4px;">
+                  <span class="field-label" data-i18n="np_ram">Выделенная память (МБ)</span>
+                  <span class="muted" id="ivSetRamHint" style="font-size:12px;">4096 МБ</span>
+                </div>
+                <div class="ram-control-modern">
+                  <span class="ram-edge">512 MB</span>
+                  <input type="range" id="ivSetRamSlider" min="512" max="16384" step="128" value="4096" />
+                  <span class="ram-edge">16 GB</span>
+                  <input type="number" id="ivSetRam" class="ram-box" min="512" max="32768" step="128" value="4096" />
+                </div>
+              </div>
+
+              <div class="field-block">
+                <span class="field-label" data-i18n="tog_share">Одинаковые настройки во всех сборках</span>
+                <div class="preset-row" style="margin-top:6px;">
+                  <button class="chip-mini" type="button" id="syncSharedNowBtn" data-i18n="sync_now">🔄 Синхронизировать настройки сейчас</button>
+                  <button class="chip-mini" type="button" id="syncFromActiveBtn" data-i18n="sync_from_active">📤 Взять из текущей сборки для всех</button>
+                </div>
+              </div>
+
+              <div class="field-block">
+                <label class="toggle-row" style="display:flex;align-items:center;gap:10px;cursor:pointer;">
+                  <input type="checkbox" id="ivSetAutoBackup" />
+                  <span>
+                    <strong data-i18n="iv_auto_backup">Авто-бэкап миров перед запуском</strong>
+                    <div class="muted" style="font-size:12px;" data-i18n="iv_auto_backup_d">Тихо копирует saves/ в backups/ перед запуском и хранит последние 3 копии.</div>
+                  </span>
+                </label>
+              </div>
+
+              <div class="iv-settings-actions">
+                <button class="primary-btn" type="button" id="ivSaveSettingsBtn" data-i18n="iv_save_btn">Сохранить настройки сборки</button>
+                <button class="ghost-btn" type="button" id="ivDuplicateBtn" data-i18n="dup_btn">📋 Дублировать</button>
+                <button class="ghost-btn" type="button" id="ivExportBtn" data-i18n="exp_btn">📤 Экспорт</button>
+                <button class="del-btn" type="button" id="ivDeleteBtn" data-i18n="iv_delete_inst_btn">🗑 Удалить сборку</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <main id="tab-instances" class="tab-view">
+        <div class="panel" style="min-height: calc(100vh - 130px);">
+          <div class="panel-head">
+            <h2 data-i18n="your_instances">Ваши сборки</h2>
+            <div class="head-actions">
+              <span class="muted" id="instancesCount">0</span>
+            </div>
+          </div>
+          <div id="groupFilterBar" class="group-filter-bar hidden"></div>
+          <div id="instancesGrid" class="instances-grid"></div>
+        </div>
+      </main>
+
+      <main id="tab-discover" class="tab-view">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="discover_title">Каталог контента</h2>
+            <p class="muted" id="discoverFilterText">Фильтр: Fabric · 1.21.4</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div id="discoverTargetWrap" class="discover-target-wrap">
+              <span class="dt-label" data-i18n="discover_install_to">Установка в:</span>
+              <div class="dt-dropdown">
+                <button id="discoverTargetBtn" class="dt-trigger" type="button">
+                  <span id="discoverTargetLabel">—</span>
+                  <span class="dt-caret">▾</span>
+                </button>
+                <div id="discoverTargetPopover" class="hero-inst-popover dt-popover hidden">
+                  <div class="hero-inst-popover-list" id="discoverTargetList"></div>
+                </div>
+              </div>
+            </div>
+            <div class="source-switch">
+              <button class="seg-btn active" data-source="Modrinth">Modrinth</button>
+              <button class="seg-btn" data-source="CurseForge">CurseForge</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="search-bar glass">
+          <select id="contentTypeSelect">
+            <option value="mod" data-i18n="opt_mod">Моды</option>
+            <option value="shader" data-i18n="opt_shader">Шейдеры</option>
+            <option value="resourcepack" data-i18n="opt_rp">Ресурспаки</option>
+            <option value="modpack" data-i18n="opt_modpack">Модпаки</option>
+          </select>
+          <select id="sortSelect">
+            <option value="downloads" data-i18n="sort_dl">По скачиваниям</option>
+            <option value="relevance" data-i18n="sort_rel">По популярности</option>
+            <option value="updated" data-i18n="sort_upd">По обновлениям</option>
+            <option value="newest" data-i18n="sort_new">Сначала новые</option>
+          </select>
+          <select id="pageSizeSelect">
+            <option value="25" selected>25</option>
+            <option value="50">50</option>
+            <option value="100">100</option>
+          </select>
+          <input id="searchInput" type="text" placeholder="Поиск (Sodium, JEI, Create, Iris...)" />
+          <button class="primary-btn" id="searchBtn" data-i18n="btn_search">Найти</button>
+        </div>
+
+        <div id="discoverStatus" class="status-note"></div>
+        <div id="discoverGrid" class="mod-grid"></div>
+        <div id="paginationBar" class="pagination-bar"></div>
+      </main>
+
+      <main id="tab-mods" class="tab-view">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="mods_title">Установленные моды</h2>
+            <p class="muted" id="installedProfileText">Сборка</p>
+          </div>
+          <div class="head-actions">
+            <button class="ghost-btn" id="checkModUpdatesBtn" data-i18n="btn_check_upd">🔄 Проверить обновления</button>
+            <button class="ghost-btn" id="refreshModsBtn" data-i18n="btn_refresh_list">Обновить список</button>
+            <button class="primary-btn" id="openModsDirBtn" data-i18n="btn_open_mods">Открыть mods/</button>
+          </div>
+        </div>
+        <div class="installed-toolbar">
+          <input id="installedSearchInput" class="installed-search-input" type="search" placeholder="Поиск по модам..." data-i18n-ph="mods_search_ph" autocomplete="off" />
+          <div class="installed-filter-pills" id="installedFilterPills">
+            <button type="button" class="chip-mini active" data-filter="all" data-i18n="mods_filter_all">Все</button>
+            <button type="button" class="chip-mini" data-filter="enabled" data-i18n="mods_filter_on">Включённые</button>
+            <button type="button" class="chip-mini" data-filter="disabled" data-i18n="mods_filter_off">Выключенные</button>
+          </div>
+          <select id="installedSortSelect" class="installed-sort-select" aria-label="Sort mods">
+            <option value="name" data-i18n="mods_sort_name">По имени</option>
+            <option value="size" data-i18n="mods_sort_size">По размеру</option>
+          </select>
+        </div>
+        <div id="installedList" class="installed-list"></div>
+      </main>
+
+      <main id="tab-worlds" class="tab-view">
+        <div class="section-head">
+          <div style="min-width:0;max-width:100%;">
+            <h2 data-i18n="worlds_title">Миры и скриншоты</h2>
+            <p class="muted" id="worldsProfileText">Сборка</p>
+          </div>
+          <div class="head-actions" style="flex-wrap:wrap;">
+            <div id="worldsTargetWrap" class="discover-target-wrap">
+              <div class="dt-dropdown">
+                <button id="worldsTargetBtn" class="dt-trigger" type="button">
+                  <span id="worldsTargetLabel">—</span>
+                  <span class="dt-caret">▾</span>
+                </button>
+                <div id="worldsTargetPopover" class="hero-inst-popover dt-popover hidden">
+                  <div class="hero-inst-popover-list" id="worldsTargetList"></div>
+                </div>
+              </div>
+            </div>
+            <button class="ghost-btn" id="refreshWorldsBtn" data-i18n="btn_refresh">Обновить</button>
+            <button class="ghost-btn" id="importShotsBtn" type="button" data-i18n="btn_import_shots">📥 Импорт скринов</button>
+            <button class="ghost-btn" id="openSavesDirBtn">📂 saves/</button>
+            <button class="primary-btn" id="openScreenshotsDirBtn">🖼 screenshots/</button>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <h2 data-i18n="worlds_panel">Миры (saves)</h2>
+            <div class="head-actions">
+              <button class="ghost-btn hidden" id="worldsSelectAllBtn" type="button" style="padding:5px 10px;font-size:12px;">Выбрать все</button>
+              <button class="del-btn hidden" id="worldsBulkDelBtn" type="button">Удалить выбранные (0)</button>
+              <span class="muted" id="worldsCount">0</span>
+            </div>
+          </div>
+          <div id="worldsList" class="installed-list"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <h2 data-i18n="shots_panel">Скриншоты</h2>
+            <div class="head-actions">
+              <button class="ghost-btn hidden" id="shotsSelectAllBtn" type="button" style="padding:5px 10px;font-size:12px;">Выбрать все</button>
+              <button class="del-btn hidden" id="shotsBulkDelBtn" type="button">Удалить выбранные (0)</button>
+              <span class="muted" id="screenshotsCount">0</span>
+            </div>
+          </div>
+          <div class="shots-filter-bar">
+            <input id="shotsSearchInput" type="text" data-i18n-ph="shots_search_ph" placeholder="Поиск по названию или дате..." />
+            <select id="shotsDateFilter">
+              <option value="all" data-i18n="shots_date_all">Все даты</option>
+              <option value="today" data-i18n="shots_date_today">Сегодня</option>
+              <option value="7d" data-i18n="shots_date_7d">За 7 дней</option>
+              <option value="30d" data-i18n="shots_date_30d">За 30 дней</option>
+            </select>
+          </div>
+          <div id="screenshotsGrid" class="screenshots-grid"></div>
+        </div>
+      </main>
+
+      <main id="tab-console" class="tab-view">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="console_title">Диагностика и лог запуска</h2>
+            <p class="muted" data-i18n="console_desc">Нужна, чтобы видеть загрузку и сразу понимать, какой мод вызвал ошибку</p>
+          </div>
+          <div class="head-actions">
+            <button class="ghost-btn" id="copyLast50Btn" data-i18n="btn_copy_last50">📋 Скопировать 50 строк</button>
+            <button class="ghost-btn" id="openCrashDirBtn" data-i18n="btn_open_crash_dir">📁 crash-reports/</button>
+            <button class="ghost-btn" id="analyzeCrashBtn" data-i18n="btn_analyze">🩺 Найти причину сбоя</button>
+            <button class="ghost-btn" id="clearConsoleBtn" data-i18n="btn_clear">Очистить</button>
+          </div>
+        </div>
+        <pre id="consoleOutput" class="console-box">FrostiumClient v1.0 готов к работе...</pre>
+      </main>
+
+      <main id="tab-skins" class="tab-view">
+        <div class="skins-page-shell">
+          <section class="skins-current-col">
+            <div class="skins-col-head">
+              <h2 data-i18n="skins_current">Текущий</h2>
+              <span id="skinAccBadge" class="pill accent">Офлайн</span>
+            </div>
+            <div class="skin-3d-stage skins-big-stage" id="skin3dStage">
+              <div class="skin-3d-rig" id="skin3dRig"></div>
+            </div>
+            <div class="skin-preview-toolbar">
+              <div class="skin-ptb-row">
+                <button type="button" class="skin-ptb-btn" id="skinViewFrontBtn" data-i18n="skin_view_front">Фронт</button>
+                <button type="button" class="skin-ptb-btn" id="skinViewBackBtn" data-i18n="skin_view_back">Спина</button>
+                <button type="button" class="skin-ptb-btn" id="skinViewResetBtn" data-i18n="skin_view_reset">Сброс</button>
+              </div>
+              <div class="skin-ptb-row">
+                <button type="button" class="skin-ptb-btn active" id="skinToggleOuterBtn" data-i18n="skin_toggle_outer">2-й слой</button>
+                <button type="button" class="skin-ptb-btn active" id="skinToggleCapeBtn" data-i18n="skin_toggle_cape">Плащ</button>
+              </div>
+            </div>
+            <div class="skins-current-controls">
+              <label class="qs-field" style="flex:1;">
+                <span data-i18n="skin_model_lbl">Модель рук</span>
+                <select id="skinModelSelect">
+                  <option value="classic">Classic (4px)</option>
+                  <option value="slim">Slim (3px)</option>
+                </select>
+              </label>
+              <input type="file" id="skinFileInput" accept="image/png" class="hidden" />
+            </div>
+            <div id="skinStatus" class="status-note" style="text-align:center;"></div>
+          </section>
+
+          <section class="skins-lib-col">
+            <div class="skins-col-head">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <h2 data-i18n="skins_library">Библиотека</h2>
+                <span id="skinLibraryCount" class="pill muted">0</span>
+              </div>
+              <button type="button" class="ghost-btn" id="openSkinEditorBtn" style="padding:6px 12px;font-size:12px;" data-i18n="skin_editor_open">Редактор</button>
+            </div>
+            <div id="skinLibraryGrid" class="skins-lib-grid"></div>
+            <div id="officialCapesSection" class="capes-section">
+              <div class="skins-col-head" style="margin-top:18px;">
+                <h2 data-i18n="capes_title">Официальные плащи</h2>
+                <button type="button" class="ghost-btn hidden" id="unequipCapeBtn" style="padding:5px 10px;font-size:12px;" data-i18n="cape_remove">Снять плащ</button>
+              </div>
+              <div id="officialCapesGrid" class="capes-grid"></div>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <main id="tab-settings" class="tab-view">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="settings_title">Настройки</h2>
+            <p class="muted" data-i18n="settings_desc">Управление игрой, Java, Discord и данными лаунчера</p>
+          </div>
+          <span class="settings-autosave-badge" id="settingsAutoSaveBadge" data-i18n="autosave_on">Автосохранение включено</span>
+        </div>
+
+        <div class="settings-shell">
+          <div class="settings-nav">
+            <button class="set-tab active" data-set-tab="game" data-i18n="set_game">🎮 Игра</button>
+            <button class="set-tab" data-set-tab="java" data-i18n="set_java">☕ Java и память</button>
+            <button class="set-tab" data-set-tab="appearance" data-i18n="set_appearance">🎨 Внешний вид</button>
+            <button class="set-tab" data-set-tab="language" data-i18n="set_language">🌐 Язык</button>
+            <button class="set-tab" data-set-tab="sync" data-i18n="set_sync">🔄 Синхронизация</button>
+            <button class="set-tab" data-set-tab="data" data-i18n="set_data">📁 Папки и данные</button>
+          </div>
+
+          <div class="settings-panels">
+
+            <div id="set-panel-game" class="set-panel active glass">
+              <div class="set-block">
+                <h3 data-i18n="after_launch_title">После запуска игры</h3>
+                <p class="muted set-sub" data-i18n="after_launch_sub">Что делать с окном лаунчера, когда Minecraft открылся</p>
+                <div class="pulse-choice-grid" id="launchBehaviorCards">
+                  <button class="pulse-choice-card" type="button" data-launch-mode="keep">
+                    <span class="pcc-icon">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8"/></svg>
+                    </span>
+                    <strong data-i18n="lm_keep">Оставить открытым</strong>
+                    <small data-i18n="lm_keep_d">Окно останется на экране</small>
+                  </button>
+                  <button class="pulse-choice-card" type="button" data-launch-mode="minimize">
+                    <span class="pcc-icon">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 13h8"/></svg>
+                    </span>
+                    <strong data-i18n="lm_min">Свернуть</strong>
+                    <small data-i18n="lm_min_d">Уйдёт в панель задач</small>
+                  </button>
+                  <button class="pulse-choice-card" type="button" data-launch-mode="close">
+                    <span class="pcc-icon">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M9.5 8.5l5 5M14.5 8.5l-5 5"/></svg>
+                    </span>
+                    <strong data-i18n="lm_close">Закрыть</strong>
+                    <small data-i18n="lm_close_d">Полностью выгрузится</small>
+                  </button>
+                </div>
+              </div>
+
+              <div class="set-block">
+                <h3 data-i18n="win_params_title">Как открывать окно игры</h3>
+                <p class="muted set-sub" data-i18n="win_params_sub">Обычный размер окна или сразу на весь экран</p>
+                <div class="pulse-choice-grid two-col" id="windowModeCards">
+                  <button class="pulse-choice-card" type="button" data-win-mode="windowed">
+                    <span class="pcc-icon">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M4 9.5h16"/></svg>
+                    </span>
+                    <strong data-i18n="wm_win">В окне</strong>
+                    <small data-i18n="wm_win_d">Удобно переключаться между окнами</small>
+                  </button>
+                  <button class="pulse-choice-card" type="button" data-win-mode="fullscreen">
+                    <span class="pcc-icon">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4"/></svg>
+                    </span>
+                    <strong data-i18n="wm_fs">На весь экран</strong>
+                    <small data-i18n="wm_fs_d">Максимум погружения без рамок</small>
+                  </button>
+                </div>
+                <div class="inline-row" style="margin-top:10px;">
+                  <label style="flex:1;">
+                    <span data-i18n="win_w">Ширина (px)</span>
+                    <input id="setWinW" type="number" min="640" value="1280" />
+                  </label>
+                  <label style="flex:1;">
+                    <span data-i18n="win_h">Высота (px)</span>
+                    <input id="setWinH" type="number" min="480" value="720" />
+                  </label>
+                </div>
+                <div class="preset-row">
+                  <button class="chip-mini" type="button" data-res="1280x720">1280×720 (HD)</button>
+                  <button class="chip-mini" type="button" data-res="1600x900">1600×900</button>
+                  <button class="chip-mini" type="button" data-res="1920x1080">1920×1080 (Full HD)</button>
+                </div>
+              </div>
+
+              <div class="set-block">
+                <h3 data-i18n="convenience_title">Удобства и запуск</h3>
+                <div class="toggle-list">
+                  <label class="toggle-item">
+                    <div><strong data-i18n="tog_share">Одинаковые настройки во всех сборках</strong><small data-i18n="tog_share_d">Управление, звук и список серверов сохраняются общими для всех сборок</small></div>
+                    <input id="setShareOptions" type="checkbox" />
+                  </label>
+                  <label class="toggle-item">
+                    <div><strong data-i18n="tog_autoupd">Обновлять моды перед игрой</strong><small data-i18n="tog_autoupd_d">Сам проверяет свежие версии модов в фоне, чтобы запуск оставался быстрым</small></div>
+                    <input id="setAutoUpdateMods" type="checkbox" />
+                  </label>
+                  <label class="toggle-item">
+                    <div><strong data-i18n="tog_discord">Статус в Discord</strong><small data-i18n="tog_discord_d">Показывает друзьям, в какую сборку и версию ты сейчас играешь</small></div>
+                    <input id="setDiscordEnabled" type="checkbox" />
+                  </label>
+                  <label class="toggle-item">
+                    <div><strong data-i18n="tog_console">Показывать лог при запуске</strong><small data-i18n="tog_console_d">Полезно, если игра не запускается и нужно сразу увидеть причину</small></div>
+                    <input id="setShowConsole" type="checkbox" />
+                  </label>
+                  <label class="toggle-item">
+                    <div><strong data-i18n="tog_anim">Плавные анимации интерфейса</strong><small data-i18n="tog_anim_d">Мягкие переходы и подсветки — можно выключить на слабом ПК</small></div>
+                    <input id="setAnimationsEnabled" type="checkbox" checked />
+                  </label>
+                  <label class="toggle-item">
+                    <div><strong data-i18n="tog_skip_del">Быстрое удаление (без подтверждения)</strong><small data-i18n="tog_skip_del_d">Удаляет миры, скриншоты, скины и быстрые серверы сразу без окна подтверждения</small></div>
+                    <input id="setSkipDeleteConfirm" type="checkbox" />
+                  </label>
+                </div>
+
+                <input id="setFullscreen" type="checkbox" class="hidden" />
+                <input id="setMinimizeOnLaunch" type="checkbox" class="hidden" />
+                <input id="setCloseOnLaunch" type="checkbox" class="hidden" />
+              </div>
+            </div>
+
+            <div id="set-panel-java" class="set-panel glass">
+              <h3 data-i18n="java_title">Java (движок для запуска игры)</h3>
+              <p class="muted set-sub" data-i18n="java_sub">Если не знаешь, что выбрать — оставь поле пустым, лаунчер сам подберёт подходящую Java под версию игры.</p>
+              <label>
+                <span data-i18n="java_path_lbl">Свой путь к java.exe (необязательно)</span>
+                <div class="inline-row">
+                  <input id="setJavaPath" type="text" data-i18n-ph="java_path_ph" placeholder="Автовыбор (рекомендуется)" />
+                  <button class="ghost-btn" type="button" id="detectJavaBtn" data-i18n="btn_find_java">Найти Java</button>
+                </div>
+                <div id="javaFoundList" class="preset-row"></div>
+              </label>
+              <label>
+                <span data-i18n="jvm_lbl">Режим работы памяти</span>
+                <input id="setJvmArgs" type="text" placeholder="-XX:+UseG1GC" />
+              </label>
+              <div class="preset-row">
+                <button class="chip-mini" type="button" data-jvm="-XX:+UseG1GC" data-i18n="jvm_g1">Обычный (стабильный)</button>
+                <button class="chip-mini" type="button" data-jvm="-XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200 -XX:+UnlockExperimentalVMOptions -XX:+DisableExplicitGC" data-i18n="jvm_aikar">Ускоренный (меньше фризов)</button>
+                <button class="chip-mini" type="button" data-jvm="-XX:+UseZGC -XX:+ZGenerational" data-i18n="jvm_zgc">Для мощных ПК (Java 21+)</button>
+              </div>
+              <p class="muted" style="font-size:12px;" data-i18n="java_ram_hint">ОЗУ настраивается отдельно для каждой сборки: «Открыть сборку → Настройки».</p>
+            </div>
+
+            <div id="set-panel-appearance" class="set-panel glass">
+              <h3 data-i18n="theme_title">Тема оформления</h3>
+              <p class="muted" style="font-size:12.5px;" data-i18n="theme_desc">Выберите цветовую тему FrostiumClient.</p>
+              <div class="theme-grid" id="themePickerGrid">
+                <button type="button" class="theme-card active" data-theme-val="dark">
+                  <div class="theme-preview dark"><span></span><i></i></div>
+                  <strong data-i18n="theme_dark">🌙 Тёмная</strong>
+                </button>
+                <button type="button" class="theme-card" data-theme-val="light">
+                  <div class="theme-preview light"><span></span><i></i></div>
+                  <strong data-i18n="theme_light">☀️ Светлая</strong>
+                </button>
+                <button type="button" class="theme-card" data-theme-val="oled">
+                  <div class="theme-preview oled"><span></span><i></i></div>
+                  <strong>🖤 OLED</strong>
+                </button>
+                <button type="button" class="theme-card" data-theme-val="system">
+                  <div class="theme-preview system"><span></span><i></i></div>
+                  <strong data-i18n="theme_sys">💻 Системная</strong>
+                </button>
+              </div>
+              <div class="accent-picker-section">
+                <h4 data-i18n="accent_title">Акцентный цвет</h4>
+                <p class="muted" style="font-size:12px;" data-i18n="accent_desc">Подсветка кнопок, вкладок и активных элементов.</p>
+                <div class="accent-grid" id="accentPickerGrid">
+                  <button type="button" class="accent-swatch active" data-accent="ice"><span style="background:#38bdf8"></span><span data-i18n="ac_ice" style="width:auto;height:auto;box-shadow:none;background:none">Лёд</span></button>
+                  <button type="button" class="accent-swatch" data-accent="mint"><span style="background:#34d399"></span><span data-i18n="ac_mint" style="width:auto;height:auto;box-shadow:none;background:none">Мята</span></button>
+                  <button type="button" class="accent-swatch" data-accent="violet"><span style="background:#a78bfa"></span><span data-i18n="ac_violet" style="width:auto;height:auto;box-shadow:none;background:none">Аметист</span></button>
+                  <button type="button" class="accent-swatch" data-accent="amber"><span style="background:#fbbf24"></span><span data-i18n="ac_amber" style="width:auto;height:auto;box-shadow:none;background:none">Янтарь</span></button>
+                  <button type="button" class="accent-swatch" data-accent="rose"><span style="background:#fb7185"></span><span data-i18n="ac_rose" style="width:auto;height:auto;box-shadow:none;background:none">Роза</span></button>
+                </div>
+              </div>
+            </div>
+
+            <div id="set-panel-language" class="set-panel glass">
+              <h3 data-i18n="lang_title">Язык интерфейса</h3>
+              <p class="muted" style="font-size:12.5px;" data-i18n="lang_desc">Выберите основной язык меню и кнопок лаунчера.</p>
+              <input id="langSearchInput" type="text" data-i18n-ph="lang_search_ph" placeholder="Поиск языка..." />
+              <div class="lang-list" id="languageList"></div>
+            </div>
+
+            <div id="set-panel-data" class="set-panel glass">
+              <h3 data-i18n="data_title">Папки и обслуживание</h3>
+              <label>
+                <span data-i18n="base_dir_lbl">Папка сборок и Minecraft</span>
+                <input id="setBaseDir" type="text" />
+              </label>
+              <div class="quick-btn-grid">
+                <button class="shortcut-btn" type="button" id="openBaseDirBtn"><span data-i18n="btn_open_base">📂 Папка лаунчера</span><span class="arrow">→</span></button>
+                <button class="shortcut-btn" type="button" id="openSharedDirBtn"><span data-i18n="btn_open_shared">⚙️ Общие настройки</span><span class="arrow">→</span></button>
+                <button class="shortcut-btn" type="button" id="createShortcutBtn"><span data-i18n="btn_shortcut">📌 Ярлык на Рабочем столе</span><span class="arrow">→</span></button>
+                <button class="shortcut-btn" type="button" id="clearCacheBtn"><span data-i18n="btn_clear_cache">🧹 Очистить кэш</span><span class="arrow">→</span></button>
+              </div>
+              <p class="muted" style="font-size:12px;" data-i18n="cache_hint">Очистка кэша удаляет только временные файлы загрузки — сборки, миры и моды остаются нетронутыми.</p>
+            </div>
+
+            <div id="set-panel-sync" class="set-panel glass">
+              <div class="set-block">
+                <h3 data-i18n="sync_title">Общие данные для всех сборок</h3>
+                <p class="muted set-sub" data-i18n="sync_sub">Выберите, что сохранять общим при переключении между сборками</p>
+                <div class="toggle-list">
+                  <div class="toggle-item sync-row-item">
+                    <div>
+                      <strong data-i18n="sync_opts_t">Настройки игры</strong>
+                      <small data-i18n="sync_opts_d">Одинаковая графика, звук и управление во всех сборках</small>
+                    </div>
+                    <div class="sync-row-controls">
+                      <button type="button" class="sync-edit-btn" id="syncEditOptionsBtn" title="Настроить">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                      </button>
+                      <input type="checkbox" id="setSyncOptions" />
+                    </div>
+                  </div>
+                  <div class="toggle-item sync-row-item">
+                    <div>
+                      <strong data-i18n="sync_srv_t">Серверы</strong>
+                      <small data-i18n="sync_srv_d">Один общий список серверов в сетевой игре</small>
+                    </div>
+                    <div class="sync-row-controls">
+                      <button type="button" class="sync-edit-btn" id="syncEditServersBtn" title="Настроить">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                      </button>
+                      <input type="checkbox" id="setSyncServers" />
+                    </div>
+                  </div>
+                  <div class="toggle-item sync-row-item">
+                    <div>
+                      <strong data-i18n="sync_rp_t">Текстурпаки</strong>
+                      <small data-i18n="sync_rp_d">Одни и те же текстурпаки во всех сборках</small>
+                    </div>
+                    <div class="sync-row-controls">
+                      <button type="button" class="sync-edit-btn" id="syncEditRpBtn" title="Настроить">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                      </button>
+                      <input type="checkbox" id="setSyncResourcepacks" />
+                    </div>
+                  </div>
+                  <div class="toggle-item sync-row-item">
+                    <div>
+                      <strong data-i18n="sync_cmd_t">История команд</strong>
+                      <small data-i18n="sync_cmd_d">Стрелка вверх в чате помнит команды из других сборок</small>
+                    </div>
+                    <div class="sync-row-controls">
+                      <button type="button" class="sync-edit-btn" id="syncEditCmdBtn" title="Настроить">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                      </button>
+                      <input type="checkbox" id="setSyncCommands" />
+                    </div>
+                  </div>
+                  <div class="toggle-item sync-row-item">
+                    <div>
+                      <strong data-i18n="sync_hb_t">Панели креатива</strong>
+                      <small data-i18n="sync_hb_d">Сохранённые наборы предметов общие для всех сборок</small>
+                    </div>
+                    <div class="sync-row-controls">
+                      <input type="checkbox" id="setSyncHotbars" />
+                    </div>
+                  </div>
+                </div>
+                <div class="quick-btn-grid" style="margin-top:14px;">
+                  <button class="shortcut-btn" type="button" id="syncOpenSharedBtn"><span data-i18n="sync_open_shared">📂 Открыть папку shared/</span><span class="arrow">→</span></button>
+                  <button class="shortcut-btn" type="button" id="syncNowBtn"><span data-i18n="sync_now">🔄 Синхронизировать сейчас</span><span class="arrow">→</span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="profileModal" class="modal-backdrop hidden">
+    <div class="modal-card modal-create glass">
+      <div class="modal-head">
+        <div>
+          <h3 data-i18n="np_title">Новая сборка</h3>
+          <p class="muted" style="font-size:12px;" data-i18n="np_sub">Выберите значок, загрузчик, версию и объём памяти</p>
+        </div>
+        <button class="inst-del" id="cancelProfileXBtn" type="button">✕</button>
+      </div>
+
+      <div class="field-block">
+        <span class="field-label" data-i18n="np_icon">Значок</span>
+        <div id="newProfIconGrid" class="icon-picker-grid"></div>
+      </div>
+
+      <label>
+        <span data-i18n="np_name">Название сборки</span>
+        <input id="newProfName" type="text" maxlength="32" data-i18n-ph="np_name_ph" placeholder="Например: Ice Create Modpack" />
+      </label>
+
+      <div class="field-block">
+        <span class="field-label" data-i18n="np_loader">Загрузчик</span>
+        <div id="newProfLoaderPills" class="loader-pill-grid">
+          <button type="button" class="loader-pill active" data-loader="Fabric">Fabric</button>
+          <button type="button" class="loader-pill" data-loader="Forge">Forge</button>
+          <button type="button" class="loader-pill" data-loader="NeoForge">NeoForge</button>
+          <button type="button" class="loader-pill" data-loader="Quilt">Quilt</button>
+          <button type="button" class="loader-pill" data-loader="Vanilla">Vanilla</button>
+        </div>
+        <select id="newProfLoader" class="hidden">
+          <option value="Fabric">Fabric</option>
+          <option value="Forge">Forge</option>
+          <option value="NeoForge">NeoForge</option>
+          <option value="Quilt">Quilt</option>
+          <option value="Vanilla">Vanilla</option>
+        </select>
+      </div>
+
+      <div class="two-col-row">
+        <label style="flex:1.25;">
+          <span data-i18n="np_mc_ver">Версия Minecraft</span>
+          <select id="newProfVersion"></select>
+        </label>
+        <label style="flex:1;">
+          <span data-i18n="np_loader_ver">Версия загрузчика</span>
+          <select id="newProfLoaderVer"><option value="" data-i18n="np_auto">Авто (подходящая)</option></select>
+        </label>
+      </div>
+      <div id="loaderCompatNote" class="loader-compat-note hidden"></div>
+
+      <label class="toggle-item snap-toggle-inline">
+        <div>
+          <strong data-i18n="np_snap">Показывать снапшоты</strong>
+          <small data-i18n="np_snap_d">Включает тестовые и пре-релизные версии Minecraft</small>
+        </div>
+        <input id="setSnapshots" type="checkbox" />
+      </label>
+
+      <div class="field-block">
+        <div class="control-row" style="margin-bottom:4px;">
+          <span class="field-label" data-i18n="np_ram">Выделенная память (МБ)</span>
+          <span class="muted" id="newProfRamHint" style="font-size:12px;">4096 МБ</span>
+        </div>
+        <div class="ram-control-modern">
+          <span class="ram-edge">512 MB</span>
+          <input type="range" id="newProfRamSlider" min="512" max="16384" step="128" value="4096" />
+          <span class="ram-edge">16 GB</span>
+          <input type="number" id="newProfRam" class="ram-box" min="512" max="32768" step="128" value="4096" />
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="ghost-btn" id="cancelProfileBtn" type="button" data-i18n="cancel">Отмена</button>
+        <button class="primary-btn" id="createProfileBtn" type="button" data-i18n="np_create">Создать сборку</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="editProfileModal" class="modal-backdrop hidden">
+    <div class="modal-card modal-create glass">
+      <div class="modal-head">
+        <div>
+          <h3 data-i18n="ep_title">Редактировать сборку</h3>
+          <p class="muted" style="font-size:12px;" data-i18n="ep_sub">Измените название, значок или объём памяти прямо в лаунчере</p>
+        </div>
+        <button class="inst-del" id="cancelEditProfileXBtn" type="button">✕</button>
+      </div>
+
+      <div class="field-block">
+        <span class="field-label" data-i18n="np_icon">Значок</span>
+        <div id="editProfIconGrid" class="icon-picker-grid"></div>
+      </div>
+
+      <label>
+        <span data-i18n="np_name">Название сборки</span>
+        <input id="editProfName" type="text" placeholder="Название сборки" data-i18n-ph="iv_name_ph" />
+      </label>
+
+      <div class="field-block">
+        <div class="control-row" style="margin-bottom:4px;">
+          <span class="field-label" data-i18n="np_ram">Выделенная память (МБ)</span>
+          <span class="muted" id="editProfRamHint" style="font-size:12px;">4096 МБ</span>
+        </div>
+        <div class="ram-control-modern">
+          <span class="ram-edge">512 MB</span>
+          <input type="range" id="editProfRamSlider" min="512" max="16384" step="128" value="4096" />
+          <span class="ram-edge">16 GB</span>
+          <input type="number" id="editProfRam" class="ram-box" min="512" max="32768" step="128" value="4096" />
+        </div>
+      </div>
+
+      <div class="field-block">
+        <span class="field-label" data-i18n="ep_custom_media">Своя иконка и фон (баннер)</span>
+        <div class="inline-row">
+          <button type="button" class="ghost-btn" id="uploadCustomIconBtn" data-i18n="ep_upload_icon">🖼 Загрузить иконку</button>
+          <input type="file" id="customIconFile" accept="image/*" class="hidden" />
+          <button type="button" class="ghost-btn" id="clearCustomIconBtn" data-i18n="ep_reset">Сбросить</button>
+        </div>
+        <div class="inline-row" style="margin-top:6px;">
+          <button type="button" class="ghost-btn" id="uploadCustomBannerBtn" data-i18n="ep_upload_banner">🌄 Загрузить фон баннера</button>
+          <input type="file" id="customBannerFile" accept="image/*" class="hidden" />
+          <button type="button" class="ghost-btn" id="clearCustomBannerBtn" data-i18n="ep_reset">Сбросить</button>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="ghost-btn" id="cancelEditProfileBtn" type="button" data-i18n="cancel">Отмена</button>
+        <button class="primary-btn" id="saveEditProfileBtn" type="button" data-i18n="skin_save_btn">Сохранить</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="accountsModal" class="modal-backdrop hidden">
+    <div class="modal-card modal-wide glass">
+      <div class="modal-head">
+        <h3 data-i18n="acc_title">Аккаунты</h3>
+        <button class="inst-del" id="closeAccountsBtn">✕</button>
+      </div>
+      <div id="accountsList" class="accounts-list"></div>
+      <div class="acc-tabs">
+        <button class="seg-btn active" data-acc-tab="offline" data-i18n="acc_tab_offline">Офлайн-ник</button>
+        <button class="seg-btn" data-acc-tab="ms" data-i18n="acc_tab_ms">Microsoft (лицензия)</button>
+      </div>
+      <div id="accPanelOffline" class="acc-panel">
+        <label>
+          <span data-i18n="acc_nick_lbl">Никнейм для игры (без пароля)</span>
+          <input id="offlineNickInput" type="text" maxlength="16" placeholder="Например: FrostSteve" data-i18n-ph="acc_nick_ph" />
+        </label>
+        <button class="primary-btn" id="addOfflineBtn" data-i18n="acc_add_btn">Добавить аккаунт</button>
+      </div>
+      <div id="accPanelMs" class="acc-panel hidden">
+        <p class="muted" style="font-size:12px; line-height:1.45;" data-i18n="acc_ms_desc">
+          Официальный вход через браузер для лицензионного аккаунта Minecraft: Java Edition.
+        </p>
+        <div class="ms-steps">
+          <button class="primary-btn" id="msStartLoginBtn" data-i18n="acc_ms_btn">Войти через Microsoft</button>
+        </div>
+        <div id="msLoginStatus" class="status-note"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="dropOverlay" class="drop-overlay hidden">
+    <div class="drop-card">
+      <h3 data-i18n="drop_title">Перетащите файлы сюда</h3>
+      <p data-i18n="drop_sub">.jar → установится в mods/ · .mrpack / .zip → импорт сборки</p>
+    </div>
+  </div>
+
+  <div id="projectDetailModal" class="modal-backdrop hidden">
+    <div class="modal-card pd-modal glass">
+      <div class="pd-header">
+        <div class="pd-header-left">
+          <div id="pdIconBox" class="pd-icon-box"></div>
+          <div class="pd-meta">
+            <h3 id="pdTitle" data-i18n="loading_btn">...</h3>
+            <div class="pd-sub">
+              <span id="pdSourceBadge" class="pill accent">Modrinth</span>
+              <span id="pdAuthor" class="muted"></span>
+              <span id="pdDownloads" class="muted"></span>
+              <span id="pdLikes" class="muted"></span>
+            </div>
+            <div id="pdCategories" class="pd-cats"></div>
+          </div>
+        </div>
+        <div class="pd-header-right">
+          <button class="primary-btn" id="pdInstallBtn" type="button" data-i18n="pd_install">Установить</button>
+          <button class="ghost-btn pd-translate-btn" id="pdTranslateBtn" type="button" data-i18n="pd_translate">🌐 Перевести</button>
+          <button class="ghost-btn" id="pdOpenSiteBtn" type="button" data-i18n="pd_site">🌐 Сайт</button>
+          <button class="inst-del pd-close-btn" id="pdCloseBtn" type="button">✕</button>
+        </div>
+      </div>
+
+      <div class="pd-body-scroll">
+        <p id="pdSummary" class="pd-summary"></p>
+        <div id="pdGallerySection" class="pd-section hidden">
+          <h4 data-i18n="pd_shots">Скриншоты автора</h4>
+          <div id="pdGallery" class="pd-gallery"></div>
+        </div>
+        <div class="pd-section">
+          <h4 data-i18n="pd_desc">Описание</h4>
+          <div id="pdDescription" class="pd-description" data-i18n="pd_loading">Загрузка описания...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="imgPreviewModal" class="modal-backdrop hidden">
+    <div class="img-preview-box">
+      <button class="inst-del img-preview-close" id="closeImgPreviewBtn">✕</button>
+      <div class="img-preview-stage" id="imgPreviewStage" style="overflow:hidden;border-radius:12px;display:flex;align-items:center;justify-content:center;max-width:86vw;max-height:78vh;">
+        <img id="imgPreviewEl" src="" alt="Screenshot" style="transform-origin:center center;transition:transform 0.08s ease-out;user-select:none;-webkit-user-drag:none;" />
+      </div>
+      <div class="preset-row" style="justify-content:center;margin-top:8px;gap:6px;">
+        <button class="chip-mini" type="button" id="imgZoomOutBtn">−</button>
+        <button class="chip-mini" type="button" id="imgZoomResetBtn">100%</button>
+        <button class="chip-mini" type="button" id="imgZoomInBtn">+</button>
+        <button class="chip-mini" type="button" id="imgCopyBtn" data-i18n="shot_copy_btn">📋 Копировать</button>
+      </div>
+    </div>
+  </div>
+  <div id="confirmModal" class="modal-backdrop hidden">
+    <div class="modal-card confirm-modal glass">
+      <h3 id="confirmTitle" data-i18n="confirm_title">Подтверждение</h3>
+      <p id="confirmMessage"></p>
+      <label id="confirmCheckboxWrap" class="hidden" style="display:flex; align-items:center; gap:9px; margin:12px 0 6px; cursor:pointer; font-size:13px; color:var(--text);">
+        <input type="checkbox" id="confirmCheckbox" checked style="width:16px; height:16px; accent-color:var(--accent);" />
+        <span id="confirmCheckboxLabel" data-i18n="backup_saves_lbl">Сохранить миры (saves/)</span>
+      </label>
+      <div class="modal-actions">
+        <button class="ghost-btn" id="confirmCancelBtn" type="button" data-i18n="cancel">Отмена</button>
+        <button class="danger-btn" id="confirmOkBtn" type="button" data-i18n="delete">Удалить</button>
+      </div>
+    </div>
+  </div>
+  <div id="skippedModsModal" class="modal-backdrop hidden">
+    <div class="modal-card glass" style="max-width:560px; width:92%;">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:8px;">
+        <h3 id="skippedModsTitle" style="margin:0;" data-i18n="skipped_title">Не удалось скачать моды</h3>
+        <button class="inst-del" id="closeSkippedModsBtn" type="button">✕</button>
+      </div>
+      <p id="skippedModsSubtitle" class="muted" style="font-size:13px; margin:0 0 12px;"></p>
+      <div id="skippedModsList" style="max-height:300px; overflow-y:auto; display:flex; flex-direction:column; gap:8px;"></div>
+      <div class="modal-actions" style="margin-top:14px;">
+        <button class="primary-btn" id="okSkippedModsBtn" type="button" data-i18n="btn_ok">Понятно</button>
+      </div>
+    </div>
+  </div>
+  <div id="addServerModal" class="modal-backdrop hidden">
+    <div class="modal-card add-server-card glass">
+      <div class="modal-head" style="margin-bottom:4px;">
+        <div>
+          <h3 style="margin:0;" data-i18n="add_server_title">Добавить сервер</h3>
+          <p class="muted" style="font-size:12px; margin-top:3px;" data-i18n="add_server_sub">Выберите сборку для быстрого входа на сервер</p>
+        </div>
+        <button class="inst-del" id="closeAddServerBtn" type="button">✕</button>
+      </div>
+      <div class="qs-form">
+        <label class="qs-field">
+          <span data-i18n="server_name_lbl">Название</span>
+          <input id="qsNameInput" type="text" data-i18n-ph="server_name_ph" placeholder="Мой сервер" />
+        </label>
+        <label class="qs-field">
+          <span data-i18n="server_addr_lbl">Адрес (IP)</span>
+          <input id="qsAddrInput" type="text" data-i18n-ph="server_addr_ph" placeholder="play.example.com" />
+        </label>
+        <label class="qs-field">
+          <span data-i18n="server_inst_lbl">Сборка для входа</span>
+          <select id="qsInstanceSelect"></select>
+        </label>
+      </div>
+      <div class="modal-actions">
+        <button class="ghost-btn" id="cancelAddServerBtn" type="button" data-i18n="cancel">Отмена</button>
+        <button class="primary-btn" id="saveAddServerBtn" type="button" data-i18n="add_btn">Добавить</button>
+      </div>
+    </div>
+  </div>
+  <div id="skinFormModal" class="modal-backdrop hidden">
+    <div class="modal-card add-server-card glass" style="max-width:560px;">
+      <div class="modal-head" style="margin-bottom:4px;">
+        <div>
+          <h3 id="skinFormTitle" style="margin:0;" data-i18n="skin_new_title">Новый скин</h3>
+          <p class="muted" style="font-size:12px; margin-top:3px;" data-i18n="skin_form_sub">Задайте название, модель рук и выберите PNG-файл</p>
+        </div>
+        <button class="inst-del" id="closeSkinFormBtn" type="button">✕</button>
+      </div>
+      <div class="skin-form-layout">
+        <div id="skinFormPreviewBox" class="skin-form-preview">
+          <span class="muted" data-i18n="skin_preview_empty">3D-превью появится после выбора .png</span>
+        </div>
+        <div class="qs-form" style="flex:1;margin:0;">
+          <label class="qs-field">
+            <span data-i18n="skin_name_lbl">Название скина</span>
+            <input id="skinFormName" type="text" maxlength="32" data-i18n-ph="skin_name_ph" placeholder="Например: Боевой скин" />
+          </label>
+          <label class="qs-field">
+            <span data-i18n="skin_model_lbl">Модель рук</span>
+            <select id="skinFormModel">
+              <option value="classic">Classic (Steve — 4px)</option>
+              <option value="slim">Slim (Alex — 3px)</option>
+            </select>
+          </label>
+          <div class="qs-field">
+            <span data-i18n="skin_file_lbl">Файл скина (.png)</span>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <button type="button" class="ghost-btn" id="skinFormPickBtn" data-i18n="skin_pick_file">Выбрать .png</button>
+              <span id="skinFormFileName" class="muted" style="font-size:12px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">—</span>
+            </div>
+            <input type="file" id="skinFormFileInput" accept="image/png" class="hidden" />
+          </div>
+          <div class="qs-field">
+            <span data-i18n="skin_src_lbl">Или по нику / ссылке (.png)</span>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <input id="skinFormSourceInput" type="text" data-i18n-ph="skin_src_ph" placeholder="Ник игрока или https://...png" style="flex:1;min-width:0;" />
+              <button type="button" class="ghost-btn" id="skinFormFetchBtn" data-i18n="skin_fetch_btn" style="flex-shrink:0;white-space:nowrap;">Подтянуть</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="ghost-btn" id="cancelSkinFormBtn" type="button" data-i18n="cancel">Отмена</button>
+        <button class="primary-btn" id="saveSkinFormBtn" type="button" data-i18n="skin_save_btn">Сохранить</button>
+      </div>
+    </div>
+  </div>
+  <div id="importShotsModal" class="modal-backdrop hidden">
+    <div class="modal-card add-server-card glass" style="max-width:540px;">
+      <div class="modal-head" style="margin-bottom:8px;">
+        <div>
+          <h3 style="margin:0;" data-i18n="import_shots_title">Импорт скриншотов</h3>
+          <p class="muted" style="font-size:12px;margin-top:3px;" data-i18n="import_shots_sub">Выберите лаунчер, из которого перенести скриншоты в текущую сборку</p>
+        </div>
+        <button class="inst-del" id="closeImportShotsBtn" type="button">✕</button>
+      </div>
+      <div id="importShotsList" class="import-shots-list"></div>
+      <div class="modal-actions" style="margin-top:12px;">
+        <button class="ghost-btn" id="cancelImportShotsBtn" type="button" data-i18n="cancel">Закрыть</button>
+      </div>
+    </div>
+  </div>
+  <div id="skinEditorModal" class="modal-backdrop hidden">
+    <div class="modal-card glass skin-ed-modal">
+      <div class="modal-head" style="margin-bottom:10px;">
+        <div>
+          <h3 style="margin:0;" data-i18n="skin_ed_title">Редактор скина</h3>
+          <p class="muted" style="font-size:12px;margin-top:2px;" data-i18n="skin_ed_sub">Рисуйте по пикселям — 3D-превью обновляется сразу</p>
+        </div>
+        <button class="inst-del" id="closeSkinEditorBtn" type="button">✕</button>
+      </div>
+      <div class="skin-ed-body">
+        <div class="skin-ed-left">
+          <div class="skin-ed-group">
+            <span class="skin-ed-lbl" data-i18n="skin_ed_vis_parts">Части тела (скрыть/показать)</span>
+            <div class="skin-ed-mannequin" id="skinEdVisParts">
+              <button type="button" class="skin-ptb-btn active mq-head" data-vis="head" data-i18n="skin_part_head">Голова</button>
+              <button type="button" class="skin-ptb-btn active mq-rarm" data-vis="rarm" data-i18n="skin_part_rarm">Пр. рука</button>
+              <button type="button" class="skin-ptb-btn active mq-torso" data-vis="torso" data-i18n="skin_part_torso">Торс</button>
+              <button type="button" class="skin-ptb-btn active mq-larm" data-vis="larm" data-i18n="skin_part_larm">Л. рука</button>
+              <button type="button" class="skin-ptb-btn active mq-rleg" data-vis="rleg" data-i18n="skin_part_rleg">Пр. нога</button>
+              <button type="button" class="skin-ptb-btn active mq-lleg" data-vis="lleg" data-i18n="skin_part_lleg">Л. нога</button>
+            </div>
+            <div class="skin-ptb-row" style="margin-top:4px;">
+              <button type="button" class="skin-ptb-btn" id="skinEdShowAllParts">Все части</button>
+            </div>
+          </div>
+          <div class="skin-ed-group">
+            <span class="skin-ed-lbl">Вид</span>
+            <div class="skin-ptb-row">
+              <button type="button" class="skin-ptb-btn" id="skinEdViewFront" data-i18n="skin_view_front">Фронт</button>
+              <button type="button" class="skin-ptb-btn" id="skinEdViewBack" data-i18n="skin_view_back">Спина</button>
+            </div>
+            <div class="skin-ptb-row" id="skinEdLayerViewRow">
+              <button type="button" class="skin-ptb-btn" id="skinEdViewBaseOnly" data-lview="base">1 слой</button>
+              <button type="button" class="skin-ptb-btn" id="skinEdViewOuterOnly" data-lview="outer">2 слой</button>
+              <button type="button" class="skin-ptb-btn active" id="skinEdViewBoth" data-lview="both">Оба</button>
+            </div>
+          </div>
+          <label class="qs-field" style="margin-top:4px;">
+            <span data-i18n="skin_name_lbl">Название скина</span>
+            <input id="skinEdName" type="text" maxlength="32" data-i18n-ph="skin_name_ph" placeholder="Например: Боевой скин" />
+          </label>
+          <label class="qs-field">
+            <span data-i18n="skin_model_lbl">Модель рук</span>
+            <select id="skinEdModel">
+              <option value="classic">Classic (4px)</option>
+              <option value="slim">Slim (3px)</option>
+            </select>
+          </label>
+        </div>
+        <div class="skin-ed-center">
+          <div class="skin-ed-mode-bar">
+            <div class="skin-ptb-row" style="flex:0 0 auto;">
+              <button type="button" class="skin-ptb-btn active" id="skinEdMode3dBtn">3D</button>
+              <button type="button" class="skin-ptb-btn" id="skinEdMode2dBtn">2D UV</button>
+            </div>
+            <div class="skin-ptb-row" id="skinEdZoomBar" style="flex:0 0 auto;align-items:center;">
+              <button type="button" class="skin-ptb-btn" id="skinEdZoomOut" title="Отдалить">−</button>
+              <span id="skinEdZoomLbl" class="muted" style="font-size:11px;min-width:38px;text-align:center;">100%</span>
+              <button type="button" class="skin-ptb-btn" id="skinEdZoomIn" title="Приблизить">+</button>
+            </div>
+            <div class="skin-ed-parts hidden" id="skinEdParts">
+              <button type="button" class="skin-ptb-btn active" data-part="head" data-i18n="skin_part_head">Голова</button>
+              <button type="button" class="skin-ptb-btn" data-part="torso" data-i18n="skin_part_torso">Торс</button>
+              <button type="button" class="skin-ptb-btn" data-part="rarm" data-i18n="skin_part_rarm">Пр. рука</button>
+              <button type="button" class="skin-ptb-btn" data-part="larm" data-i18n="skin_part_larm">Л. рука</button>
+              <button type="button" class="skin-ptb-btn" data-part="rleg" data-i18n="skin_part_rleg">Пр. нога</button>
+              <button type="button" class="skin-ptb-btn" data-part="lleg" data-i18n="skin_part_lleg">Л. нога</button>
+              <button type="button" class="skin-ptb-btn" data-part="full" data-i18n="skin_part_full">64×64</button>
+            </div>
+          </div>
+          <div id="skinEd3dBox" class="skin-ed-3d-main"></div>
+          <div class="skin-ed-canvas-wrap hidden" id="skinEd2dWrap">
+            <canvas id="skinEd2dCanvas"></canvas>
+          </div>
+          <div class="muted" id="skinEdHint" style="font-size:11px;text-align:center;"></div>
+        </div>
+        <div class="skin-ed-right">
+          <div class="skin-ed-group">
+            <span class="skin-ed-lbl" data-i18n="skin_ed_layer">Рисовать на слое</span>
+            <div class="skin-ed-layer-row">
+              <button type="button" class="skin-ptb-btn active" data-layer="base" id="skinEdLayerBase" data-i18n="skin_layer_base">Основной</button>
+              <button type="button" class="skin-ptb-btn" data-layer="outer" id="skinEdLayerOuter" data-i18n="skin_layer_outer">2-й слой</button>
+            </div>
+          </div>
+          <div class="skin-ed-group">
+            <span class="skin-ed-lbl" data-i18n="skin_ed_tools">Инструменты</span>
+            <div class="skin-ed-tools">
+              <button type="button" class="skin-ptb-btn active" data-tool="brush" title="B" data-i18n="skin_tool_brush">Кисть</button>
+              <button type="button" class="skin-ptb-btn" data-tool="eraser" title="E" data-i18n="skin_tool_eraser">Ластик</button>
+              <button type="button" class="skin-ptb-btn" data-tool="picker" title="I" data-i18n="skin_tool_picker">Пипетка</button>
+              <button type="button" class="skin-ptb-btn" data-tool="fill" title="G" data-i18n="skin_tool_fill">Заливка</button>
+              <button type="button" class="skin-ptb-btn" data-tool="rotate" title="V" style="grid-column:1 / -1;">Вращать (V)</button>
+            </div>
+          </div>
+          <div class="skin-ed-group">
+            <span class="skin-ed-lbl" data-i18n="skin_ed_color">Цвет</span>
+            <div class="skin-ed-color-row">
+              <input type="color" id="skinEdColor" value="#38bdf8" />
+              <span id="skinEdColorHex" class="muted" style="font-size:12px;font-family:monospace;">#38BDF8</span>
+            </div>
+            <div id="skinEdSwatches" class="skin-ed-swatches"></div>
+          </div>
+          <div class="skin-ed-group">
+            <div class="skin-ed-layer-row">
+              <button type="button" class="skin-ptb-btn active" id="skinEdGridBtn" data-i18n="skin_ed_grid">Сетка</button>
+              <button type="button" class="skin-ptb-btn" id="skinEdUndoBtn" title="Ctrl+Z" data-i18n="skin_ed_undo">Отмена</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-actions" style="margin-top:12px;">
+        <button class="ghost-btn" id="cancelSkinEditorBtn" type="button" data-i18n="cancel">Отмена</button>
+        <button class="ghost-btn" id="saveCopySkinEditorBtn" type="button" data-i18n="skin_ed_save_new">Сохранить как новый</button>
+        <button class="primary-btn" id="saveSkinEditorBtn" type="button" data-i18n="skin_save_btn">Сохранить</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="syncOptionsModal" class="modal-backdrop hidden">
+    <div class="modal-card glass sync-modal-wide">
+      <div class="modal-head">
+        <div>
+          <h3 data-i18n="sync_m_opts_title">Синхронизация настроек игры</h3>
+          <p class="muted" style="font-size:12px;" data-i18n="sync_m_opts_sub">Изменения применяются к общей папке shared/options.txt и выбранным сборкам</p>
+        </div>
+        <button class="inst-del" id="closeSyncOptionsBtn" type="button">✕</button>
+      </div>
+      <div class="sync-opts-shell">
+        <div class="sync-opts-nav">
+          <input id="syncOptsSearch" type="text" placeholder="Поиск настроек..." />
+          <button type="button" class="sync-cat-btn active" data-sync-cat="skin">Скин</button>
+          <button type="button" class="sync-cat-btn" data-sync-cat="graphics">Графика</button>
+          <button type="button" class="sync-cat-btn" data-sync-cat="language">Язык</button>
+          <button type="button" class="sync-cat-btn" data-sync-cat="sound">Музыка и звуки</button>
+          <button type="button" class="sync-cat-btn" data-sync-cat="controls">Управление</button>
+          <button type="button" class="sync-cat-btn" data-sync-cat="chat">Чат</button>
+          <button type="button" class="sync-cat-btn" data-sync-cat="accessibility">Доступность</button>
+          <button type="button" class="sync-cat-btn" data-sync-cat="network">Сеть</button>
+          <button type="button" class="sync-cat-btn" data-sync-cat="custom">Свои настройки</button>
+        </div>
+        <div class="sync-opts-list" id="syncOptsList"></div>
+      </div>
+      <div class="modal-actions" style="margin-top:12px;">
+        <button class="ghost-btn" id="cancelSyncOptionsBtn" type="button" data-i18n="cancel">Отмена</button>
+        <button class="primary-btn" id="saveSyncOptionsBtn" type="button" data-i18n="skin_save_btn">Сохранить</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="syncServersModal" class="modal-backdrop hidden">
+    <div class="modal-card glass sync-modal-wide">
+      <div class="modal-head">
+        <div>
+          <h3 data-i18n="sync_m_srv_title">Синхронизированные серверы</h3>
+          <p class="muted" style="font-size:12px;" data-i18n="sync_m_srv_sub">Общий список серверов из servers.dat</p>
+        </div>
+        <button class="inst-del" id="closeSyncServersBtn" type="button">✕</button>
+      </div>
+      <div class="sync-toolbar">
+        <input id="syncSrvSearch" type="text" placeholder="Поиск сервера..." />
+        <div class="sync-pills" id="syncSrvFilterPills">
+          <button type="button" class="sync-pill active" data-srv-filter="all">Все</button>
+          <button type="button" class="sync-pill" data-srv-filter="online">В сети</button>
+          <button type="button" class="sync-pill" data-srv-filter="offline">Офлайн</button>
+        </div>
+        <button type="button" class="ghost-btn" id="syncSrvRefreshBtn">🔄 Обновить</button>
+      </div>
+      <div class="sync-table-head">
+        <span>Сервер</span>
+        <span>Статус</span>
+        <span>Действия</span>
+      </div>
+      <div class="sync-rows-list" id="syncSrvList"></div>
+      <div class="sync-footer-meta muted" id="syncSrvCount">0 серверов</div>
+    </div>
+  </div>
+
+  <div id="syncRpModal" class="modal-backdrop hidden">
+    <div class="modal-card glass sync-modal-wide">
+      <div class="modal-head">
+        <div>
+          <h3 id="syncRpModalTitle">Синхронизированные текстурпаки</h3>
+          <p class="muted" style="font-size:12px;" id="syncRpModalSub">Общая папка shared/resourcepacks/</p>
+        </div>
+        <button class="inst-del" id="closeSyncRpBtn" type="button">✕</button>
+      </div>
+
+      <div id="syncRpSourceView" class="hidden">
+        <div class="sync-inst-picker" id="syncRpInstList"></div>
+        <div class="modal-actions" style="margin-top:12px;">
+          <button class="ghost-btn" id="cancelSyncRpSourceBtn" type="button">Отмена</button>
+          <button class="primary-btn" id="seedSyncRpBtn" type="button">🔄 Синхронизировать</button>
+        </div>
+      </div>
+
+      <div id="syncRpListView">
+        <div class="sync-toolbar">
+          <input id="syncRpSearch" type="text" placeholder="Поиск текстурпака..." />
+          <div class="sync-pills" id="syncRpFilterPills">
+            <button type="button" class="sync-pill active" data-rp-filter="all">Все</button>
+            <button type="button" class="sync-pill" data-rp-filter="on">Включено</button>
+            <button type="button" class="sync-pill" data-rp-filter="off">Выключено</button>
+          </div>
+          <button type="button" class="ghost-btn" id="syncRpPickSourceBtn">Импорт из сборки</button>
+        </div>
+        <div class="sync-rows-list" id="syncRpList"></div>
+        <div class="sync-footer-meta muted" id="syncRpCount">0 пакетов ресурсов</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="syncCmdModal" class="modal-backdrop hidden">
+    <div class="modal-card glass sync-modal-wide">
+      <div class="modal-head">
+        <div>
+          <h3 data-i18n="sync_m_cmd_title">Редактировать историю команд</h3>
+          <p class="muted" style="font-size:12px;" data-i18n="sync_m_cmd_sub">Одна команда на строку (command_history.txt)</p>
+        </div>
+        <button class="inst-del" id="closeSyncCmdBtn" type="button">✕</button>
+      </div>
+      <div class="sync-cmd-editor">
+        <pre class="sync-cmd-lines" id="syncCmdLineNums">1</pre>
+        <textarea id="syncCmdTextarea" spellcheck="false" placeholder="/gamemode creative&#10;/tp 0 64 0"></textarea>
+      </div>
+      <div class="modal-actions" style="margin-top:12px;">
+        <button class="ghost-btn" id="cancelSyncCmdBtn" type="button" data-i18n="cancel">Отмена</button>
+        <button class="primary-btn" id="saveSyncCmdBtn" type="button" data-i18n="skin_save_btn">Сохранить</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
+  <script src="skin_editor.js"></script>
+  <script src="sync_i18n.js"></script>
+  <script src="sync_modals.js"></script>
+  <script src="updater.js"></script>
+</body>
+</html>
